@@ -43,7 +43,7 @@ pnpm deploy
 
 - Open `https://<your-worker-domain>/`
 - The prompt input is centered, rounded, max 150 characters, and defaults to:
-  - `write a good story with hundreds of words.`
+  - `Write a compelling story of several hundred words about change across time.`
 - An output panel is rendered for each configured model under the input.
 - Each panel streams the output from its corresponding model.
 

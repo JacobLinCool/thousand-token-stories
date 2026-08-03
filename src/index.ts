@@ -3,7 +3,7 @@ import modelMetadata from "./models";
 const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 const DEFAULT_MODEL = "gpt-4o-mini";
 const DEFAULT_MAX_TOKENS = 1000;
-const DEFAULT_PROMPT = "write a good story with hundreds of words.";
+const DEFAULT_PROMPT = "Write a compelling story of several hundred words about change across time.";
 const CHATGPT_BIRTH_DATE = Date.UTC(2022, 10, 30);
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -464,6 +464,7 @@ const renderPage = (models: string[]): string => {
             <article class="project-intro-content">
               <p>Since ChatGPT was released on November 30, 2022, language models have evolved at a remarkable pace. Thousand-Token Stories is a small time machine for experiencing that evolution: give models from different eras the same simple task—such as writing a short story—and compare what they produce.</p>
               <p>This is not a general-purpose benchmark, nor is it intended to rank models by overall capability. Instead, it offers a quick, tangible way to explore how their responses have changed over time, including shifts in writing style, storytelling preferences, tone, and the values reflected in their answers.</p>
+              <p><strong>Why focus on mini models?</strong> Large flagship models are expensive and often more capable than an individual needs for everyday text tasks. Nano models cost less, but new ones appear too infrequently to form a useful timeline across model generations. Mini models offer a practical middle ground: they are released often enough for meaningful comparisons, capable enough to serve as everyday workhorses for text, and affordable enough to run repeatedly.</p>
               <p>Model dates use the <strong>A.C.</strong> calendar, short for <strong>After ChatGPT</strong>. Day 0 A.C. is November 30, 2022, and each model is labeled by the number of days between ChatGPT's release and that model's release.</p>
               <p>The project is open source. View the code, methodology, and updates on <a href="https://github.com/jacoblincool/thousand-token-stories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
             </article>
