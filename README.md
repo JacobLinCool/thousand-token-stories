@@ -1,70 +1,69 @@
-# Thousand-Token Stories (Cloudflare Worker + TypeScript)
+# Thousand-Token Stories
 
-## Setup with pnpm
+A time machine for comparing how generations of language models approach the same storytelling prompt.
 
-1. Install dependencies
+Since ChatGPT launched on November 30, 2022, language models have changed rapidly. Thousand-Token Stories makes that evolution tangible by placing responses from different model generations side by side. It is an experiential comparison of writing style, storytelling preferences, tone, and values—not a general-purpose benchmark or model ranking.
 
-```bash
-pnpm install
-```
+The project focuses on mini models. Large flagship models are often too expensive for repeated experiments, while nano releases are too infrequent for a useful timeline. Mini models provide a practical balance of release cadence, text capability, and cost.
 
-2. Set the OpenAI API key as a secret for deployment
+Model dates use the **A.C.** (**After ChatGPT**) calendar. Day 0 A.C. is November 30, 2022; each model is labeled by the number of days between ChatGPT's launch and its release.
 
-```bash
-pnpm wrangler secret put OPENAI_API_KEY
-```
+## Run locally
 
-3. (Optional) Set local dev env file
+Requirements: Node.js and [pnpm](https://pnpm.io/).
 
-```bash
-echo 'OPENAI_API_KEY=your-openai-key' > .dev.vars
-echo 'OPENAI_MODELS=["gpt-4o-mini", "gpt-4.1-nano"]' >> .dev.vars
-```
+1. Install dependencies:
 
-4. Run locally
+   ```bash
+   pnpm install
+   ```
 
-```bash
-pnpm dev
-```
+2. Create `.dev.vars` from `.dev.vars.example` and replace the placeholder API key:
 
-5. (Optional) Type-check locally
+   ```bash
+   cp .dev.vars.example .dev.vars
+   ```
 
-```bash
-pnpm typecheck
-```
+3. Start the local development server:
 
-6. Deploy
+   ```bash
+   pnpm dev
+   ```
 
-```bash
-pnpm deploy
-```
+The default prompt is:
 
-## Web UI
+> Write a compelling story of several hundred words about change across time.
 
-- Open `https://<your-worker-domain>/`
-- The prompt input is centered, rounded, max 150 characters, and defaults to:
-  - `Write a compelling story of several hundred words about change across time.`
-- An output panel is rendered for each configured model under the input.
-- Each panel streams the output from its corresponding model.
+## Configuration
+
+- `OPENAI_API_KEY` — required OpenAI API key.
+- `OPENAI_MODELS` — JSON array of model IDs to compare.
+- `OPENAI_MAX_TOKENS` — maximum completion tokens per model; defaults to `1000`.
+
+Production defaults are defined in [`wrangler.toml`](./wrangler.toml). Model names and release dates are maintained in [`src/models.ts`](./src/models.ts).
 
 ## API
 
-- Endpoint: `POST /chat`
-- Body:
+Send a request to `POST /chat`:
 
 ```json
 {
-  "prompt": "Tell me a 1000-token story",
+  "prompt": "Write a story about change across time.",
   "model": "gpt-4o-mini"
 }
 ```
 
-- OpenAI requests use `max_completion_tokens = 1000` by default.
-  Override it in `wrangler.toml` with `OPENAI_MAX_TOKENS`.
-- Models are configured with `OPENAI_MODELS` (array). Default in `wrangler.toml`:
-  - `OPENAI_MODELS = '["gpt-5.6-terra", "gpt-5.4-mini", "gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini", "o3-mini", "o4-mini"]'`
+The response is streamed as plain text.
 
-### Configuring models
+## Deploy
 
-- In Cloudflare production, `OPENAI_MODELS` is set in `wrangler.toml` as a JSON-like array string.
-- In local dev, put this key in `.dev.vars`.
+Store the OpenAI API key as a Cloudflare secret, then deploy the Worker:
+
+```bash
+pnpm wrangler secret put OPENAI_API_KEY
+pnpm deploy
+```
+
+## License
+
+[MIT](./LICENSE)
