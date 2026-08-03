@@ -1,0 +1,19 @@
+{
+  "name": "thousand-token-stories",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Compare how language models from different eras respond to the same short storytelling prompt",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "wrangler": "wrangler",
+    "typecheck": "pnpm exec tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^3.105.0"
+  }
+}
